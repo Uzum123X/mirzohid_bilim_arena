@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilim Arena — Savol-javob</title>
+<style>
+:root{--bg:#081225;--panel:#101f39;--panel2:#142746;--line:#294263;--text:#f3f7ff;--muted:#a9bad3;--cyan:#48e0d0;--gold:#ffc857;--pink:#ff6b9a;--green:#4ee29b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#173b5c 0,transparent 32%),radial-gradient(circle at 90% 20%,#422b63 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:26px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#687cff);display:grid;place-items:center;color:#061326;font-size:24px;box-shadow:0 8px 30px #48e0d044}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:10px 0 12px;letter-spacing:-1.5px}.grad{background:linear-gradient(90deg,var(--cyan),#b5c5ff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);max-width:680px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:18px}.panel{background:linear-gradient(155deg,#142642ee,#0d1a30f2);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 45px #0003}.panel h2{margin:0 0 15px;font-size:20px}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:160px}label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}input,select{width:100%;background:#09172b;border:1px solid #304866;border-radius:12px;padding:13px;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #48e0d022}
+.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;color:#061326;background:linear-gradient(100deg,var(--cyan),#9af0c7);transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn.gold{background:linear-gradient(100deg,#ffbf47,#ffe28b)}.btn.ghost{background:#1b3150;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.full{width:100%;margin-top:15px}.muted{color:var(--muted);font-size:13px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{border:1px solid var(--line);background:#0b1a30;border-radius:15px;padding:14px}.tile b{display:block;font-size:19px}.tile span{font-size:12px;color:var(--muted)}
+.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.subject{border:1px solid var(--line);background:#0b1a30;color:var(--text);border-radius:14px;padding:13px 8px;cursor:pointer;text-align:center}.subject.active{border-color:var(--cyan);background:#123a45}.subject .emoji{font-size:23px;display:block}
+.hidden{display:none!important}.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:12px}.qbox{background:#0a192e;border:1px solid var(--line);border-radius:17px;padding:20px;margin:12px 0}.question{font-size:22px;font-weight:800;margin:0 0 16px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#142844;color:var(--text);border:1px solid #355071;padding:14px;border-radius:13px;text-align:left;cursor:pointer;font:inherit}.answer:hover{border-color:var(--cyan)}.answer.selected{border-color:var(--cyan);background:#10404a}.answer.correct{border-color:var(--green);background:#123b32}.answer.wrong{border-color:var(--pink);background:#48253a}
+.progress{height:8px;background:#233b58;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .3s}
+.prize{border:1px solid #725b2b;background:linear-gradient(140deg,#382b16,#1b2435);border-radius:16px;padding:16px;margin-top:12px}.prize strong{color:var(--gold)}.leader{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #253c59}.leader:last-child{border:0}.pill{font-size:12px;padding:4px 9px;border-radius:99px;background:#203b57;color:var(--cyan)}
+.notice{padding:12px 14px;border-radius:12px;background:#112e3a;border:1px solid #286071;color:#c9f8f0;font-size:13px;margin-top:14px}
+footer{text-align:center;color:#7389a8;font-size:12px;margin-top:25px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.subjects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:16px 12px 40px}.panel{padding:16px}.answers{grid-template-columns:1fr}.top{align-items:flex-start}.tag{font-size:11px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">🏆</div><div>BILIM <span class="grad">ARENA</span><div class="muted">Bilimingni sinab ko‘r!</div></div></div><div class="tag">⭐ Haftalik bellashuv</div></header>
+<h1>Bilim bilan <span class="grad">g‘alaba qozon!</span></h1>
+<p class="sub">Do‘sting bilan bellash, savollarga javob ber, ochko yig‘ va haftalik sovrinlar uchun kurash. Bu sinov versiyasi — hozircha bitta qurilmada ikki o‘yinchi navbat bilan o‘ynaydi.</p>
+<div class="grid">
+<main class="panel">
+<section id="setup">
+<h2>🚀 O‘yinni boshlash</h2>
+<div class="row"><div class="field"><label>1-o‘yinchi nomi</label><input id="p1" maxlength="18" placeholder="Masalan: Ali"></div><div class="field"><label>2-o‘yinchi nomi</label><input id="p2" maxlength="18" placeholder="Masalan: Vali"></div></div>
+<div class="row" style="margin-top:13px"><div class="field"><label>Fan</label><select id="subject"><option value="math">Matematika</option><option value="it">Informatika</option><option value="english">Ingliz tili</option><option value="native">Ona tili</option></select></div><div class="field"><label>Har bir o‘yinchiga savol</label><select id="count"><option>5</option><option selected>10</option><option>15</option></select></div></div>
+<div class="notice">🎯 Har bir to‘g‘ri javob — 10 ochko. Teng natija bo‘lsa, durang qayd etiladi.</div>
+<button class="btn full" id="start">Bellashuvni boshlash →</button>
+</section>
+<section id="game" class="hidden">
+<div class="status"><span id="turn">Navbat: —</span><span id="counter">Savol 1/5</span><span class="pill" id="score">0 : 0</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qbox"><div class="muted" id="topic">MATEMATIKA</div><p class="question" id="question"></p><div class="answers" id="answers"></div><p id="feedback" class="muted"></p></div>
+<button class="btn full" id="next" disabled>Keyingi savol →</button>
+<button class="btn ghost full" id="quit">Bellashuvni tugatish</button>
+</section>
+<section id="result" class="hidden">
+<h2>🏁 Bellashuv yakunlandi!</h2><div class="tiles"><div class="tile"><span id="name1">1-o‘yinchi</span><b id="score1">0</b><span>ochko</span></div><div class="tile"><span id="name2">2-o‘yinchi</span><b id="score2">0</b><span>ochko</span></div></div>
+<div class="prize" id="winner"></div><p class="muted">Natija shu qurilmada ko‘rsatiladi. Haqiqiy haftalik reyting va sovrin topshirish uchun saytga onlayn server hamda tashkilotchi boshqaruv paneli ulanishi kerak.</p><button class="btn full" id="again">Yana o‘ynash</button>
+</section>
+</main>
+<aside class="panel">
+<h2>🎁 Haftalik sovrinlar</h2><p class="muted">Tashkilotchi e’lon qiladigan namunaviy sovrinlar:</p>
+<div class="prize"><strong>🥇 1-o‘rin</strong><div>Hafta g‘olibiga maxsus sovg‘a</div><span class="muted">Masalan: elektron sertifikat</span></div>
+<div class="prize"><strong>🥈 2-o‘rin</strong><div>Faol ishtirokchi belgisi</div><span class="muted">Masalan: profil nishoni</span></div>
+<div class="prize"><strong>🌟 Barcha qatnashchilar</strong><div>Ishtirokchi medali</div><span class="muted">Har bir bellashuvdan so‘ng</span></div>
+<h2 style="margin-top:22px">📊 Reyting</h2><div id="leaders"><div class="leader"><span>Hozircha natija yo‘q</span><span class="pill">—</span></div></div>
+<div class="notice">Eslatma: qatnashish bepul bo‘lishi kerak. Sovrinlarni tasodifiy yutuq yoki pul tikish orqali emas, ochko va adolatli natija asosida tashkilotchi beradi.</div>
+</aside>
+</div><footer>Bilim Arena • O‘rgan, bellash, rivojlan!</footer>
+</div>
+<script>
+const bank={
+math:[
+["5x − 10 = 25 bo‘lsa, x nechaga teng?",["5","7","9","3"],1],
+["12 × 8 nechaga teng?",["86","96","108","88"],1],
+["144 ning kvadrat ildizi nechaga teng?",["10","11","12","14"],2],
+["Uchburchak ichki burchaklari yig‘indisi?",["90°","180°","270°","360°"],1],
+["3/4 ning foizdagi qiymati?",["25%","50%","75%","80%"],2],
+["200 ning 15 foizi nechaga teng?",["15","20","30","35"],2],
+["7² nechaga teng?",["14","42","49","56"],2],
+["1 kilometr necha metr?",["100","500","1000","10000"],2],
+["Tenglamani yeching: 2x = 18",["6","8","9","12"],2],
+["Eng kichik tub son qaysi?",["0","1","2","3"],2],
+["Perimetri 20 sm bo‘lgan kvadratning tomoni?",["4 sm","5 sm","10 sm","20 sm"],1],
+["0,5 kasrining oddiy kasr ko‘rinishi?",["1/2","1/3","2/3","1/4"],0],
+["9 × 9 nechaga teng?",["72","81","90","99"],1],
+["Aylana diametri radiusdan necha marta katta?",["2 marta","3 marta","4 marta","Teng"],0],
+["1000 − 375 nechaga teng?",["625","635","675","725"],0]
+],
+it:[
+["Kompyuterning asosiy hisoblash qurilmasi qaysi?",["Monitor","Protsessor","Klaviatura","Sichqoncha"],1],
+["HTML nimani yaratishda ishlatiladi?",["Veb-sahifa tuzilishi","Rasm chizish","Musiqa yozish","Faqat hisoblash"],0],
+["1 bayt necha bit?",["4","8","16","32"],1],
+["Brauzer nima uchun kerak?",["Veb-sahifalarni ochish","Matn chop etish","Kompyuterni o‘chirish","Rasm skanerlash"],0],
+["CSS nimani bezatadi?",["Veb-sahifani","Protsessorni","Klaviaturani","Fayl tizimini"],0],
+["Ma’lumotni vaqtincha saqlaydigan xotira?",["RAM","ROM","DVD","Printer"],0],
+["URL nima?",["Internet manzili","Dasturlash tili","Kompyuter virusi","Fayl turi"],0],
+["JavaScript ko‘proq qayerda ishlatiladi?",["Veb dasturlashda","Faqat rasmda","Faqat printerda","Elektr tarmog‘ida"],0],
+["Kiritish qurilmasini toping.",["Monitor","Printer","Klaviatura","Karnay"],2],
+["Faylni o‘chirishdan oldin nima qilish foydali?",["Tekshirib olish","Ekranni yopish","Internetni uzish","Ovoz qo‘yish"],0],
+["Operatsion tizimga misol?",["Windows","HTML","Google","USB"],0],
+["Kuchli parol qanday bo‘ladi?",["Faqat 12345","Ism","Har xil belgilar aralashmasi","Faqat tug‘ilgan yil"],2],
+["Wi-Fi nima?",["Simsiz tarmoq texnologiyasi","Printer turi","Monitor o‘lchami","Fayl kengaytmasi"],0],
+["Algoritm nima?",["Amallar ketma-ketligi","Kompyuter qutisi","Rasm formati","Internet kabeli"],0],
+["Zararli dasturdan himoyalanish vositasi?",["Antivirus","Kalkulyator","Paint","Bloknot"],0]
+],
+english:[
+["“Apple” so‘zining tarjimasi?",["Olma","Nok","Uzum","Anor"],0],
+["“Book” so‘zining ko‘plik shakli?",["Bookes","Books","Bookies","Book"],1],
+["“I ___ a student.”",["am","is","are","be"],0],
+["“Go” fe’lining o‘tgan zamoni?",["Goed","Gone","Went","Going"],2],
+["“Usually” so‘zining ma’nosi?",["Hech qachon","Odatda","Ba’zan","Hozir"],1],
+["“Big” so‘zining antonimi?",["Large","Tall","Small","Long"],2],
+["“She” qaysi olmosh?",["Erkak","Ayol","Narsa","Ko‘plik"],1],
+["“Good morning” tarjimasi?",["Xayrli tun","Xayrli tong","Xayr","Rahmat"],1],
+["“Children” so‘zining birlik shakli?",["Child","Childs","Childes","Childrens"],0],
+["“I am reading” qaysi zamon?",["Present Simple","Past Simple","Present Continuous","Future"],2],
+["“Water” tarjimasi?",["Olov","Suv","Havo","Yer"],1],
+["“They ___ playing.”",["is","am","are","be"],2],
+["“Fast” so‘zining ma’nosi?",["Sekin","Tez","Baland","Yumshoq"],1],
+["“Yesterday” tarjimasi?",["Ertaga","Bugun","Kecha","Hozir"],2],
+["“Mouse” so‘zining ko‘plik shakli?",["Mouses","Mice","Mousees","Mices"],1]
+],
+native:[
+["Ot so‘z turkumi nimani bildiradi?",["Harakatni","Shaxs va narsani","Belgini","Miqdorni"],1],
+["Sifat nimani bildiradi?",["Belgini","Harakatni","Sonni","Joyni"],0],
+["Fe’l nimani bildiradi?",["Narsani","Belgini","Harakat-holatni","Miqdorni"],2],
+["“Chiroyli” qaysi so‘z turkumi?",["Ot","Sifat","Fe’l","Son"],1],
+["“Kitoblar” so‘zidagi ko‘plik qo‘shimchasi?",["-chi","-li","-lar","-zor"],2],
+["Gapning bosh harfi qanday yoziladi?",["Kichik","Bosh","Qalin","Yotiq"],1],
+["So‘roq gap oxiriga qaysi belgi qo‘yiladi?",[".","!","? ",":"],2],
+["“Men maktabga bordim.” gapida fe’l?",["Men","maktabga","bordim","gap"],2],
+["Sinonim so‘zlar qanday so‘zlar?",["Qarama-qarshi ma’noli","Ma’nodosh","Shakldosh","Bir xil yoziladigan"],1],
+["Antonim so‘zlar qanday so‘zlar?",["Ma’nodosh","Qarama-qarshi ma’noli","Bir xil talaffuzli","Qisqartma"],1],
+["“Besh” qaysi so‘z turkumi?",["Son","Ot","Sifat","Fe’l"],0],
+["Undosh tovushlar talaffuzida nima kuzatiladi?",["To‘siq","Faqat cho‘zilish","Faqat ohang","To‘siqsiz chiqish"],0],
+["“Tez yugurdi” birikmasida “tez” nimani bildiradi?",["Harakat belgisini","Shaxsni","Narsani","Sonni"],0],
+["Alifboda nechta unli harf bor?",["5","6","7","8"],1],
+["Darak gap oxiriga odatda nima qo‘yiladi?",["So‘roq belgisi","Undov belgisi","Nuqta","Ikki nuqta"],2]
+]};
+const labels={math:"MATEMATIKA",it:"INFORMATIKA",english:"INGLIZ TILI",native:"ONA TILI"};
+let players=[],scores=[0,0],turn=0,round=0,total=5,questions=[],chosen=false,current=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function show(id){["setup","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(){players=[$("p1").value.trim()||"1-o‘yinchi",$("p2").value.trim()||"2-o‘yinchi"];scores=[0,0];turn=0;round=0;total=+ $("count").value;questions=shuffle(bank[$("subject").value]).slice(0,total);show("game");render()}
+function render(){chosen=false;current=questions[round];$("turn").textContent="Navbat: "+players[turn];$("counter").textContent="Savol "+(round+1)+"/"+total+" • "+players[turn];$("score").textContent=scores[0]+" : "+scores[1];$("bar").style.width=(round/total*100)+"%";$("topic").textContent=labels[$("subject").value];$("question").textContent=current[0];$("feedback").textContent="Javobni tanlang."; $("next").disabled=true;$("answers").innerHTML="";current[1].forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+") "+a;b.onclick=()=>answer(i,b);$("answers").appendChild(b)})}
+function answer(i,btn){if(chosen)return;chosen=true;let right=current[2];[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===right)b.classList.add("correct")});if(i===right){scores[turn]+=10;$("feedback").textContent="To‘g‘ri! +10 ochko 🎉";}else{btn.classList.add("wrong");$("feedback").textContent="Bu safar xato. To‘g‘ri javob yashil rangda ko‘rsatildi."} $("score").textContent=scores[0]+" : "+scores[1];$("next").disabled=false}
+function next(){if(!chosen)return;if(turn===0){turn=1}else{turn=0;round++}if(round>=total){finish()}else{render()}}
+function finish(){show("result");$("name1").textContent=players[0];$("name2").textContent=players[1];$("score1").textContent=scores[0];$("score2").textContent=scores[1];let msg=scores[0]===scores[1]?"🤝 Durang! Ikkala o‘yinchi ham bir xil ochko to‘pladi.": "🏆 G‘olib: "+players[scores[1]>scores[0]?1:0]+"!";$("winner").innerHTML="<strong>"+msg+"</strong><div class='muted'>Bu qurilmadagi bellashuv natijasi. Rasmiy haftalik sovrinlar tashkilotchi tomonidan tekshirilgan onlayn reyting asosida beriladi.</div>";let old=JSON.parse(localStorage.getItem("arenaResults")||"[]");old.push({n:players[0],s:scores[0]},{n:players[1],s:scores[1]});old=old.sort((a,b)=>b.s-a.s).slice(0,5);localStorage.setItem("arenaResults",JSON.stringify(old));drawLeaders()}
+function drawLeaders(){let a=JSON.parse(localStorage.getItem("arenaResults")||"[]");$("leaders").innerHTML=a.length?a.map((x,i)=>`<div class="leader"><span>${["🥇","🥈","🥉","4.","5."][i]} ${escapeHtml(x.n)}</span><span class="pill">${x.s} ochko</span></div>`).join(""):"<div class='leader'><span>Hozircha natija yo‘q</span><span class='pill'>—</span></div>"}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("start").onclick=start;$("next").onclick=next;$("quit").onclick=()=>{if(confirm("Bellashuvni yakunlaysizmi?"))finish()};$("again").onclick=()=>show("setup");drawLeaders();
+</script></body></html>
